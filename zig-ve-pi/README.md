@@ -228,7 +228,7 @@ Neden bazı pi commit'leri birden çok yenilik içeriyor? Commit'ler, yenilikler
 
 ## ▶️ Yeniden üretme
 
-Önce bu klasördeki iki `.patch` dosyasını indirin.
+Önce [`zig-yenilikler.patch`](https://github.com/umutbudun94/herdr/blob/master/odev/yenilikler/zig-yenilikler.patch) ve [`pi-yenilikler.patch`](https://github.com/umutbudun94/herdr/blob/master/odev/yenilikler/pi-yenilikler.patch) dosyalarını indirin.
 
 ```bash
 # Zig — gereken derleyici: zig 0.18.0-dev.1708+99ab0934a (aynı commit'in gece sürümü)
