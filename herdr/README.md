@@ -1,6 +1,8 @@
 # herdr — Açık Kaynak Katkı Çalışması
 
-### 38 hata düzeltmesi · 8 yeni özellik · 76 yeni otomatik test (herdr) · Zig ve pi'ye 12 yenilik (32 test) · Sunshine'a 5 yenilik (57 test) · tamamı CI ile doğrulandı
+### 38 hata düzeltmesi · 8 yeni özellik · 76 yeni otomatik test · CI ile doğrulandı
+
+> Bu rapor herdr çalışmasını anlatır. Zig, pi ve Sunshine çalışmaları ayrı raporlardadır: [`zig-ve-pi/`](../zig-ve-pi/README.md), [`sunshine/`](../sunshine/README.md). Ödevin giriş sayfası: [ana README](../README.md).
 
 | | |
 |---|---|
@@ -40,11 +42,16 @@
 | 📝 Dokümantasyon düzeltmesi | 1 |
 | 📦 Commit / değişen dosya | 46 commit · 105 dosya · +4.565 / −212 satır |
 | 🎯 Algılama regresyon kontrolü (`agent eval`, Devin örnek kümesi, 7 ekran) | **%100** (7/7; kurallar bu ekranlarla yazıldığı için genelleme değil regresyon ölçüsüdür) — [CI çalıştırması](https://github.com/umutbudun94/herdr/actions/runs/48296820378) |
-| 🔖 Son doğrulanan sürüm | `herdr-fixes-v19` başı `ecc55405da7f` · tüm takımda **4.223 test geçti** (17 atlandı) — [CI çalıştırması](https://github.com/umutbudun94/herdr/actions/runs/48296820378) · aynı kod ağacı (`ee1a40b`); commit mesajlarına `Co-Authored-By` satırı eklenince SHA'lar değişti ([48301159856](https://github.com/umutbudun94/herdr/actions/runs/48301159856)) · sonra yalnızca test dosyasını değiştiren [`54fb443`](https://github.com/umutbudun94/herdr/commit/54fb443107e63de00d31e9965d5f638e1b8037a2) eklendi (macOS'ta socket yolu 104 bayt sınırını aşıyordu, [hata veren çalıştırma](https://github.com/umutbudun94/herdr/actions/runs/47709791385)); dal başı artık `54fb443`, bu commit tüm takımla henüz CI'da çalıştırılmadı |
+| 🔖 Son doğrulanan sürüm | `herdr-fixes-v19` · tüm takımda **4.223 test geçti** (17 atlandı) — [CI çalıştırması](https://github.com/umutbudun94/herdr/actions/runs/48296820378) · sürüm ayrıntısı tablonun altında |
 | 🌍 Doküman dilleri | İngilizce, Japonca, Çince (çeviri eşliği CI'da kontrol edildi) |
 | 🔍 İncelenip gerekçesiyle bırakılan | 20 issue + 3 grup |
 | 🌐 Diğer projelere yenilik (Zig, pi) | **12** (Zig 4, pi 8; [ayrıntı](../zig-ve-pi/README.md)) |
-| ☀️ Sunshine yeniliği (hocanın istediği çözünürlük + arayüz, 3 ek) | **5** · 57 yeni test ([ayrıntı](../sunshine/README.md)) |
+| ☀️ Sunshine yeniliği (hocanın istediği çözünürlük + arayüz, 3 ek) | **5** · 67 yeni test ([ayrıntı](../sunshine/README.md)) |
+
+**Sürüm ayrıntısı:**
+- Tüm takımın geçtiği çalışma `ecc55405da7f` başlı seride yapıldı ([48296820378](https://github.com/umutbudun94/herdr/actions/runs/48296820378)).
+- Sonra commit mesajlarına `Co-Authored-By` satırı eklendi. Kod ağacı aynı kaldı (`ee1a40b`), yalnızca SHA'lar değişti ([48301159856](https://github.com/umutbudun94/herdr/actions/runs/48301159856)).
+- En son yalnızca bir test dosyasını değiştiren [`54fb443`](https://github.com/umutbudun94/herdr/commit/54fb443107e63de00d31e9965d5f638e1b8037a2) eklendi: macOS'ta test socket yolu 104 bayt sınırını aşıyordu ([hata veren çalıştırma](https://github.com/umutbudun94/herdr/actions/runs/47709791385)). Bu commit tüm takımla **henüz CI'da çalıştırılmadı**; dal başı odur.
 
 ### Teslim edilenler
 
@@ -54,9 +61,9 @@
 | 📊 Excel tablosu (düzeltmeler, yeni özellikler, özet) | [`herdr-odev-duzeltmeler.xlsx`](https://github.com/umutbudun94/herdr/blob/master/odev/herdr-odev-duzeltmeler.xlsx) |
 | 🌿 Kod (temiz commit serisi) | [`herdr-fixes-v19` dalı](https://github.com/umutbudun94/herdr/tree/herdr-fixes-v19) |
 | 🩹 Yama dosyası + Excel | [Release `herdr-fixes-v19`](https://github.com/umutbudun94/herdr/releases/tag/herdr-fixes-v19) (ilk 45 commit; 46. commit olan macOS test düzeltmesi yalnızca dalda) |
-| ⚙️ CI çalıştırmaları | herdr: [48296820378](https://github.com/umutbudun94/herdr/actions/runs/48296820378) · Zig/pi: [48298227159](https://github.com/umutbudun94/herdr/actions/runs/48298227159) · yayın: [48299615334](https://github.com/umutbudun94/herdr/actions/runs/48299615334), [48301159856](https://github.com/umutbudun94/herdr/actions/runs/48301159856). Actions geçmişindeki başarısız çalışmalar ara denemelerdir; geçerli kanıt bu çalışmalardır. |
-| ☀️ Sunshine yenilikleri (rapor + fork) | [`sunshine/`](../sunshine/README.md) · [umutbudun94/Sunshine `odev-yenilikler-v2`](https://github.com/umutbudun94/Sunshine/tree/odev-yenilikler-v2) |
-| 🌐 Zig ve pi yenilikleri (rapor + 2 yama serisi) | [`zig-ve-pi/`](../zig-ve-pi/README.md) · [Release `diger-projeler-v4`](https://github.com/umutbudun94/herdr/releases/tag/diger-projeler-v4) |
+| ⚙️ CI çalıştırmaları | Tüm takım: [48296820378](https://github.com/umutbudun94/herdr/actions/runs/48296820378) · testlerin düzeltmesiz kırmızı olup olmadığının ölçümü: [48378845512](https://github.com/umutbudun94/herdr/actions/runs/48378845512) · Zig/pi: [48298227159](https://github.com/umutbudun94/herdr/actions/runs/48298227159) · yayın: [48299615334](https://github.com/umutbudun94/herdr/actions/runs/48299615334), [48301159856](https://github.com/umutbudun94/herdr/actions/runs/48301159856). Actions geçmişindeki başarısız çalışmalar ara denemelerdir; geçerli kanıt bu çalışmalardır. |
+| ☀️ Sunshine yenilikleri (rapor + fork) | [`sunshine/`](../sunshine/README.md) · [umutbudun94/Sunshine `odev-yenilikler-v3`](https://github.com/umutbudun94/Sunshine/tree/odev-yenilikler-v3) |
+| 🌐 Zig ve pi yenilikleri (rapor + 2 yama serisi) | [`zig-ve-pi/`](../zig-ve-pi/README.md) · [yama dosyaları](https://github.com/umutbudun94/herdr/tree/master/odev/yenilikler) |
 
 <a id="bolum-2"></a>
 
@@ -503,7 +510,7 @@ git -c user.name="Ad" -c user.email="e@posta" am herdr-fixes.patch
 
 | Dal | Amaç |
 |---|---|
-| `master` | Upstream `master` + bu rapor ve Excel (`odev/`) |
+| `master` | Upstream `master` + Excel, ham ölçümler ve yama dosyaları (`odev/`); raporların güncel hâli [acik-kaynak-odevi](https://github.com/umutbudun94/acik-kaynak-odevi) deposundadır |
 | `herdr-fixes-v19` | Tüm değişiklikler: upstream `master` üzerine temiz, 46 commit'lik seri; her commit'te `Co-Authored-By` satırı var |
 | `herdr-fixes` | Aynı kod ağacı (`ee1a40b`), önceki commit mesajlarıyla; geçmiş korunsun diye değiştirilmedi |
 | `apply-fixes` | Teslim/CI dalı: yamaların uygulanıp test edildiği iş akışları |
@@ -512,45 +519,10 @@ git -c user.name="Ad" -c user.email="e@posta" am herdr-fixes.patch
 
 ## 12. 🌐 Diğer projelere yenilikler: Zig ve pi
 
-Ders kapsamında verilen diğer iki projeye ([Zig](https://codeberg.org/ziglang/zig), [pi](https://pi.dev/)) toplam **12 yenilik** getirildi: Zig'e 4, pi'ye 8. Hepsi CI'da doğrulandı: pi'de projenin kendi kontrolleri ve tüm `coding-agent` test takımı, Zig'de değişen std testleri ve `zig build` uçtan uca senaryoları ([CI çalıştırması](https://github.com/umutbudun94/herdr/actions/runs/48298227159)). Ayrıntılı açıklama, kanıt tabloları ve yamalar [`zig-ve-pi/`](../zig-ve-pi/README.md) klasöründe.
-
-12 yenilik üç türe ayrılır; aynı fikrin tekrarı olanlar tek tek değil, **bir motorun kullanım yeri** olarak sayılmalıdır:
-
-| Tür | Yenilikler | Not |
-|---|---|---|
-| 🔤 Ortak "did you mean" öneri motoru | Z1–Z3, P1, P3, P6, P7 | Her dilde **bir** algoritma (Levenshtein), 7 farklı arayüzde |
-| 📄 Oturum dışa aktarma ve profil | P2, P4, P5, P8 | Markdown transkript, istatistik tablosu, komut satırı, zaman/önbellek profili |
-| 🧮 Sayısal/algoritmik | Z4, P8 | Welford + Chan (sayısal kararlılık), en yakın sıra yüzdelik dilimi |
-
-| # | Proje | Yenilik | Örnek |
-|---|---|---|---|
-| Z1 | Zig | `zig build` yanlış adım adına öneri + `std.ascii` düzenleme uzaklığı fonksiyonları | `zig build tset` → `did you mean 'test'?` |
-| Z2 | Zig | Yanlış yazılmış `-D` seçeneğine öneri | `-Denable-tsets` → `did you mean "enable-tests"?` |
-| Z3 | Zig | `zig build` seçeneklerinin yanlış yazılmış değerine öneri (comptime aday listesi) | `--summary failure` → `did you mean "failures"?` |
-| Z4 | Zig | 🧮 `std.math.RunningStats`: sayısal olarak kararlı akış ortalaması/varyansı (Welford) ve paralel birleştirme (Chan) | `1e9 + {4,7,13,16}` için varyans 22,5 (ders kitabı formülü f64'te 0 verir) |
-| P1 | pi | Yanlış yazılmış slash komutu modele gönderilmez, en yakın komut önerilir | `/setings` → `Did you mean /settings?` |
-| P2 | pi | `/export oturum.md` ile Markdown transkript | Kullanıcı, yanıt, araç çağrısı ve sonucu |
-| P3 | pi | Bilinmeyen komut satırı seçeneğine öneri (yerleşik + eklenti seçenekleri) | `--mdoel` → `did you mean --model?` |
-| P4 | pi | Markdown dışa aktarmada istatistik tablosu | Mesaj, araç çağrısı, hata, token, maliyet |
-| P5 | pi | Komut satırından Markdown dışa aktarma | `pi --export oturum.jsonl oturum.md` |
-| P6 | pi | Yanlış yazılmış model ve sağlayıcı adına öneri | `claude-sonet-4-5` → `Did you mean "claude-sonnet-4-5"?` |
-| P7 | pi | `--thinking`, `--mode`, `--tui-mode` geçersiz değerine öneri | `medum` → `Did you mean "medium"?` |
-| P8 | pi | 🧮 Zaman ve önbellek profili: model/araç süresi, en yavaş araçlar (p50, max), önbellek isabet oranı, çıktı hızı | `bash p50 1.2s · max 31.0s`, `hit rate 60.0%` |
-
-⚠️ Zig'in davranış kuralları LLM ile üretilmiş içeriği açıkça yasaklar ([Code of Conduct](https://ziglang.org/code-of-conduct/)). Bu yüzden Zig yamaları ders çalışması olarak fork'ta kalır ve bu hâliyle upstream'e gönderilemez.
+Ders kapsamındaki diğer iki projeye ([Zig](https://codeberg.org/ziglang/zig), [pi](https://pi.dev/)) **12 yenilik** getirildi: Zig'e 4, pi'ye 8, toplam 32 test. Hepsi CI'da doğrulandı ([48298227159](https://github.com/umutbudun94/herdr/actions/runs/48298227159)). **Ayrıntılı rapor: [`zig-ve-pi/README.md`](../zig-ve-pi/README.md).**
 
 <a id="bolum-13"></a>
 
 ## 13. ☀️ Sunshine: Linux'ta çözünürlük eşleştirme ve arayüz
 
-Hocanın eklediği üçüncü proje [SunshineStream/Sunshine](https://github.com/SunshineStream/Sunshine) için ayrı bir fork açıldı: [umutbudun94/Sunshine](https://github.com/umutbudun94/Sunshine), dal [`odev-yenilikler-v2`](https://github.com/umutbudun94/Sunshine/tree/odev-yenilikler-v2) (4 commit; bağımsız incelemeden sonraki düzeltilmiş sürüm). Hocanın belirttiği iki eksik (çözünürlük, arayüz) ve kendi seçtiğim üç ek yenilik yapıldı. **Ayrıntılı rapor: [`sunshine/README.md`](../sunshine/README.md).**
-
-| # | Yenilik | Kaynak | Test |
-|---|---|---|---|
-| S1 | 🖥️ Linux'ta istemci çözünürlüğüne otomatik geçiş (`xrandr`, `wlr-randr`, `kscreen-doctor`) ve akıştan/çökmeden sonra eski moda dönüş. Önceden Linux'ta bu ayarlar hiçbir şey yapmıyordu | Hoca: çözünürlük | 35 C++ + 2 yapılandırma |
-| S2 | 🧭 Web arayüzünde Linux ekran ayarları paneli ve ekran aracı seçimi | Hoca: GUI | 5 web |
-| S3 | 🎯 Desteklenmeyen çözünürlükte en yakın en-boy oranı / boyut / yenileme hızı seçimi | Ek | S1 içinde |
-| S4 | 🔍 Hazırlık komutlarının örnek istemci değerleriyle önizlenmesi | Ek | 5 web |
-| S5 | 💾 Ayarların JSON yedeği olarak dışa/içe aktarılması | Ek | 10 web |
-
-Doğrulama ([CI çalıştırması](https://github.com/umutbudun94/Sunshine/actions/runs/48558881955)): web arayüzü takımı **239/239**, `clang-format` temiz, Linux derlemesi ✅, yeni ve etkilenen C++ testleri **213/213** (gerçek `xrandr` testi dahil), tüm C++ takımı **1222/1228** (0 başarısız, 6 donanım testi atlandı).
+Hocanın eklediği üçüncü proje [SunshineStream/Sunshine](https://github.com/SunshineStream/Sunshine) için ayrı bir fork açıldı ([umutbudun94/Sunshine](https://github.com/umutbudun94/Sunshine), dal `odev-yenilikler-v3`). Linux'ta çözünürlük eşleştirme ve web arayüzü (hocanın istekleri) ile üç ek yenilik yapıldı; 67 yeni test yazıldı. **Ayrıntılı rapor: [`sunshine/README.md`](../sunshine/README.md).**
