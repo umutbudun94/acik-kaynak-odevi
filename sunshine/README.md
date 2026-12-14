@@ -4,12 +4,12 @@
 |---|---|
 | **Hazırlayan** | Umut Büdün — Ankara Üniversitesi, Yapay Zeka ve Veri Mühendisliği |
 | **Upstream proje** | [SunshineStream/Sunshine](https://github.com/SunshineStream/Sunshine): Moonlight istemcileri için kendi sunucunda oyun/masaüstü akışı (C++ sunucu + Vue web arayüzü) |
-| **Fork** | [umutbudun94/Sunshine](https://github.com/umutbudun94/Sunshine) · değişiklikler [`odev-yenilikler-v2`](https://github.com/umutbudun94/Sunshine/tree/odev-yenilikler-v2) dalında (4 commit). İlk sürüm `odev-yenilikler` dalında duruyor; v2, bağımsız incelemenin bulduğu hataları düzeltir |
+| **Fork** | [umutbudun94/Sunshine](https://github.com/umutbudun94/Sunshine) · değişiklikler [`odev-yenilikler-v3`](https://github.com/umutbudun94/Sunshine/tree/odev-yenilikler-v3) dalında (4 commit). Önceki sürümler `odev-yenilikler` (v1) ve `odev-yenilikler-v2` dallarında duruyor; v2 ve v3, iki bağımsız incelemenin bulduğu hataları düzeltir ([6. bölüm](#s6)) |
 | **Temel commit** | [`3c65730`](https://github.com/SunshineStream/Sunshine/commit/3c65730a2bc9bd43eadefb50f72baff948c91644) (upstream `master`, 9 Aralık 2026) |
-| **Yama** | [`odev-yenilikler-v2.patch`](https://github.com/umutbudun94/Sunshine/compare/3c65730a2bc9bd43eadefb50f72baff948c91644...odev-yenilikler-v2.patch): GitHub'ın ürettiği 4 commit'lik yama, `git am` ile uygulanır |
-| **CI kanıtı** | [odev-ci çalıştırması](https://github.com/umutbudun94/Sunshine/actions/runs/48558881955) |
+| **Yama** | [`odev-yenilikler-v3.patch`](https://github.com/umutbudun94/Sunshine/compare/3c65730a2bc9bd43eadefb50f72baff948c91644...odev-yenilikler-v3.patch): GitHub'ın ürettiği 4 commit'lik yama, `git am` ile uygulanır |
+| **CI kanıtı** | [odev-ci çalıştırması 49258335846](https://github.com/umutbudun94/Sunshine/actions/runs/49258335846) |
 
-> **Özet.** Hocanın belirttiği iki eksik giderildi. **(1) Çözünürlük:** Sunshine, Moonlight istemcisinin çözünürlüğüne ve yenileme hızına uyacak şekilde ekranı otomatik değiştirmeyi yalnızca Windows ve macOS'ta yapıyordu; Linux'ta bu ayarlar hiçbir şey yapmıyordu. Linux için `xrandr`, `wlr-randr` ve `kscreen-doctor` ile çalışan bir ekran ayarları yöneticisi yazıldı. **(2) Arayüz:** Bu ayarlar web arayüzünde Linux'ta hiç görünmüyordu; artık görünüyor ve ekran aracı arayüzden seçiliyor. Bunlara ek olarak üç yenilik daha eklendi: desteklenmeyen çözünürlükte **en yakın modun seçilmesi**, hazırlık komutlarının **örnek değerlerle önizlenmesi** ve ayarların **yedeklenip geri yüklenmesi**. Toplam **57 yeni otomatik test** (37 C++, 20 web) yazıldı; değişiklikler CI'da projenin kendi derleme ve test takımıyla doğrulandı.
+> **Özet.** Hocanın belirttiği iki eksik giderildi. **(1) Çözünürlük:** Sunshine, Moonlight istemcisinin çözünürlüğüne ve yenileme hızına uyacak şekilde ekranı otomatik değiştirmeyi yalnızca Windows ve macOS'ta yapıyordu; Linux'ta bu ayarlar hiçbir şey yapmıyordu. Linux için `xrandr`, `wlr-randr` ve `kscreen-doctor` ile çalışan bir ekran ayarları yöneticisi yazıldı. **(2) Arayüz:** Bu ayarlar web arayüzünde Linux'ta hiç görünmüyordu; artık görünüyor ve ekran aracı arayüzden seçiliyor. Bunlara ek olarak üç yenilik daha eklendi: desteklenmeyen çözünürlükte **en yakın modun seçilmesi**, hazırlık komutlarının **örnek değerlerle önizlenmesi** ve ayarların **yedeklenip geri yüklenmesi**. Toplam **67 yeni otomatik test** (43 C++, 24 web) yazıldı. Değişiklikler CI'da projenin kendi derleme ve test takımıyla doğrulandı; CI'da gerçek bir X sunucusunun çözünürlüğü `xrandr` ile değiştirilip geri alındı.
 
 ## 📑 İçindekiler
 
@@ -40,7 +40,9 @@ Kaynak kodda bu arayüzün **Linux karşılığı yoktu**:
 #endif
 ```
 
-Bu yüzden Linux kullanıcıları her masaüstü için kendi komutunu "prep command" olarak elle yazmak zorundaydı (Sunshine belgelerindeki `xrandr --output HDMI-1 --mode ${SUNSHINE_CLIENT_WIDTH}x...` örnekleri). Bu komutlar akış bittikten sonra eski moda dönmeyi, Sunshine çökerse geri almayı ve ekranın desteklemediği çözünürlükleri ele almaz. Web arayüzündeki ekran ayarları paneli de yalnızca Windows'ta görünüyordu.
+Bu yüzden Linux kullanıcıları her masaüstü için kendi komutunu "prep command" olarak elle yazmak zorundaydı (Sunshine belgelerindeki [`xrandr --output HDMI-1 --mode ${SUNSHINE_CLIENT_WIDTH}x...` örnekleri](https://github.com/SunshineStream/Sunshine/blob/3c65730a2bc9bd43eadefb50f72baff948c91644/docs/app_examples.md)). Bu komutlar akış bittikten sonra eski moda dönmeyi, Sunshine çökerse geri almayı ve ekranın desteklemediği çözünürlükleri ele almaz. Web arayüzündeki ekran ayarları paneli de yalnızca Windows'ta görünüyordu.
+
+**"GUI yok" nasıl yorumlandı:** Sunshine'ın web arayüzü zaten var; eksik olan, Linux kullanıcısının çözünürlük eşleştirmeyi arayüzden açıp ayarlayamamasıydı. Bu yüzden S2, ekran ayarları panelini Linux'ta görünür ve kullanılabilir yapar; S4 ve S5 de arayüze yeni işlevler ekler.
 
 <a id="s2"></a>
 
@@ -48,10 +50,10 @@ Bu yüzden Linux kullanıcıları her masaüstü için kendi komutunu "prep comm
 
 | # | Yenilik | Hoca isteği / ek | Nerede | Test |
 |---|---|---|---|---|
-| S1 | 🖥️ **Linux'ta istemci çözünürlüğüne otomatik geçiş** (`xrandr`, `wlr-randr`, `kscreen-doctor`) ve akıştan sonra, çökmeden sonra bile **eski moda dönüş** | Hoca: çözünürlük problemi | `src/platform/linux/display_settings.{h,cpp}`, `src/display_device.cpp`, `src/config.*` | 35 C++ (+2 yapılandırma) |
-| S2 | 🧭 **Web arayüzünde Linux ekran ayarları**: panel Linux'ta görünür, ekran aracı seçilir, Linux'ta çalışmayan seçenekler gizlenir | Hoca: GUI | `DisplayDeviceOptions.vue`, `config_tabs.json`, `en.json` | 5 web |
+| S1 | 🖥️ **Linux'ta istemci çözünürlüğüne otomatik geçiş** (`xrandr`, `wlr-randr`, `kscreen-doctor`) ve akıştan sonra, çökmeden sonra bile **eski moda dönüş** | Hoca: çözünürlük problemi | `src/platform/linux/display_settings.{h,cpp}`, `src/display_device.cpp`, `src/config.*` | 41 C++ (+2 yapılandırma) |
+| S2 | 🧭 **Web arayüzünde Linux ekran ayarları**: panel Linux'ta görünür, ekran aracı seçilir, Linux'ta çalışmayan seçenekler gizlenir | Hoca: GUI | `DisplayDeviceOptions.vue`, `config_tabs.json`, `en.json` | 6 web |
 | S3 | 🎯 **Akıllı en yakın mod**: ekran istenen çözünürlüğü desteklemiyorsa en yakın en-boy oranı, sonra en yakın piksel sayısı, sonra en yakın yenileme hızı seçilir | Ek | `choose_mode()` | S1 testleri içinde (2520x1680 → 2560x1600) |
-| S4 | 🔍 **Hazırlık komutu önizlemesi**: `${SUNSHINE_CLIENT_WIDTH}` gibi değişkenler kullanan her komutun altında 1920x1080, 60 FPS örnek istemciyle nasıl çalışacağı gösterilir | Ek | `prep_preview.js`, `Apps.vue` | 5 web |
+| S4 | 🔍 **Hazırlık komutu önizlemesi**: `${SUNSHINE_CLIENT_WIDTH}` gibi değişkenler kullanan her komutun altında 1920x1080, 60 FPS örnek istemciyle nasıl çalışacağı gösterilir; her zaman boş kalacak `$(SUNSHINE_...)` yazımı için uyarı verilir | Ek | `prep_preview.js`, `Apps.vue` | 8 web |
 | S5 | 💾 **Ayar yedeği**: ayarlar tek JSON dosyası olarak indirilir ve geri yüklenir; geri yükleme yalnızca formu doldurur, kullanıcı "Kaydet"e basmadan hiçbir şey değişmez | Ek | `config_backup.js`, `Config.vue` | 10 web |
 
 ### S1. Linux'ta çözünürlük eşleştirme
@@ -60,28 +62,28 @@ Yeni `linux_settings_manager_t` sınıfı libdisplaydevice'ın beş metotlu aray
 
 | Metot | Linux'ta ne yapar? |
 |---|---|
-| `applySettings` | Masaüstü aracıyla çıkışları listeler, hedef ekranı seçer, en uygun modu bulur, **önce eski modu kalıcılık dosyasına yazar**, sonra modu değiştirir. Kayıt başka bir ekrana aitse önce o ekranı geri yükler; geri yükleyemezse yeni ekrana dokunmaz |
+| `applySettings` | Masaüstü aracıyla çıkışları listeler, hedef ekranı seçer, en uygun modu bulur, **önce eski modu kalıcılık dosyasına yazar**, sonra modu değiştirir. Kayıt başka bir ekrana aitse önce o ekranı geri yükler; geri yükleyemezse yeni ekrana dokunmaz. Kayıt artık geri yüklenemiyorsa (ekranın bağlantısı çıkarılmış ya da ekran listede yok, veya kayıt başka bir araçla yapılmış, ör. X11'den Wayland'e geçilmiş) uyarı yazılıp kayıt silinir, böylece sonraki değişiklikleri engellemez |
 | `revertSettings` | Kayıtlı eski modu geri yükler ve kaydı siler. Geri yükleme başarısız olursa kayıt silinmez: Sunshine'ın mevcut mantığı bir ekran takılıp çıkarıldığında ve bir sonraki açılışta tekrar dener |
 | `resetPersistence` | Kaydı geri yüklemeden siler (web arayüzündeki "sıfırla" düğmesi) |
 | `enumAvailableDevices` | Bağlı ekranları güncel modlarıyla listeler (Sunshine açılışta günlüğe yazar) |
 | `getDisplayName` | Adı **değiştirmeden** döndürür, çünkü Linux'ta `output_name` ekran yakalama seçicisidir |
 
-**Araç seçimi** (`dd_linux_backend = auto` iken): KDE Plasma → `kscreen-doctor`; diğer Wayland bileşikleri (Sway, Hyprland…) → `wlr-randr`; X11 → `xrandr`. Seçim oturum değişkenlerine (`XDG_CURRENT_DESKTOP`, `WAYLAND_DISPLAY`, `DISPLAY`) bakar; Sunshine bunları göremeyen bir servis olarak çalışıyorsa hata mesajı bunu söyler. GNOME desteklenmez ve günlüğe GNOME'a özel bir mesaj yazılır. İstenirse araç ayardan elle seçilir.
+**Araç seçimi** (`dd_linux_backend = auto` iken): KDE Plasma → `kscreen-doctor`; diğer Wayland bileşikleri (Sway, Hyprland…) → `wlr-randr`; X11 → `xrandr`. Seçim oturum değişkenlerine (`XDG_CURRENT_DESKTOP`, `WAYLAND_DISPLAY`, `DISPLAY`) bakar; Sunshine bunları göremeyen bir servis olarak çalışıyorsa hata mesajı bunu söyler. GNOME'un Wayland oturumu desteklenmez (X11 oturumu `xrandr` ile çalışır); bu durumda günlüğe GNOME'a özel bir mesaj yazılır. İstenirse araç ayardan elle seçilir.
 
 **Güvenlik ve sağlamlık:**
 - Komutlar kabuk (`sh -c`) olmadan, `posix_spawnp` ile argüman dizisi olarak çalıştırılır. Ekran adları yalnızca harf, rakam, `-`, `_`, `.` içerebilir ve `-` ile başlayamaz. Böylece ayar dosyasındaki bir ekran adı komut enjeksiyonuna dönüşemez (testte `DP-1; rm -rf ~` ve `$(reboot)` reddedilir).
-- Her komutun **10 saniyelik zaman aşımı** vardır. X sunucusu ya da D-Bus oturumu kapanmış bir araç takılırsa öldürülür, böylece yayının başlaması veya geri alma sonsuza kadar beklemez (test: `sleep 10` 200 ms'de durdurulur).
+- Her komutun **10 saniyelik zaman aşımı** vardır ve süre, aracın çıkmasını beklemeyi de kapsar. Araç kendi süreç grubunda başlatılır; süre dolarsa grubun tamamı (aracın başlattığı alt süreçler dahil) durdurulur. Böylece yayının başlaması veya geri alma sonsuza kadar beklemez (testler: `sleep 10`, çıktısını kapatıp çalışmaya devam eden bir komut ve alt süreç başlatan bir komut 200–300 ms'de durdurulur).
 - Sunshine'ın açık dosyaları ve ağ soketleri çalıştırılan araca **aktarılmaz** (test: açık bir dosya tanımlayıcısı çocuk süreçte görünmez).
 
 **Çökme sonrası geri alma:** Eski mod, değişiklikten **önce** Sunshine'ın mevcut kalıcılık dosyasına yazılır. Sunshine akış sırasında çökerse, bir sonraki açılışta mevcut "başlangıçta geri al" mantığı bu kaydı bulur ve ekranı eski haline getirir (test: `RestoresAfterARestartFromThePersistenceFile`). Kayıt tek bir ekranı tutar; kayıt başka bir ekrana aitse yeni değişiklikten önce o ekran geri yüklenir (test: `RestoresAnotherDisplayBeforeChangingThisOne`).
 
 ### S2. Web arayüzünde Linux ekran ayarları
 
-Ekran ayarları paneli Linux'ta da gösterilir. "Ekran aracı (Linux)" seçimi eklenir (otomatik / xrandr / wlr-randr / kscreen-doctor). Linux'ta uygulanamayan HDR, HDR gecikme ayarı, "kapalı ekranı aç", "birincil yap" ve "tek ekran yap" seçenekleri Linux'ta gösterilmez, böylece kullanıcıya çalışmayan bir düğme sunulmaz. Ayar belgelere (`docs/configuration.md`) ve varsayılan değerlere eklendi; projenin kendi "ayarlar her dosyada aynı sırada mı" testi bunu denetler.
+Ekran ayarları paneli Linux'ta da gösterilir. Daha önce seçilmiş Windows'a özel bir değer (ör. bir Windows yedeğinden içe aktarılmış) gizlenmez, böylece alan boş görünmez. "Ekran aracı (Linux)" seçimi eklenir (otomatik / xrandr / wlr-randr / kscreen-doctor). Linux'ta uygulanamayan HDR, HDR gecikme ayarı, "kapalı ekranı aç", "birincil yap" ve "tek ekran yap" seçenekleri Linux'ta gösterilmez, böylece kullanıcıya çalışmayan bir düğme sunulmaz. Ayar belgelere (`docs/configuration.md`) ve varsayılan değerlere eklendi; projenin kendi "ayarlar her dosyada aynı sırada mı" testi bunu denetler.
 
 ### S3. Akıllı en yakın mod
 
-Örnek (gerçek bir issue'dan: 2520x1680 dizüstü istemci): ekranın modları 3840x2160, 2560x1600, 1920x1200, 1920x1080 ise
+Örnek (3:2 ekranlı, 2520x1680 bir dizüstü istemci): ekranın modları 3840x2160, 2560x1600, 1920x1200, 1920x1080 ise
 
 ```text
 istek: 2520x1680 (en-boy 1,50)
@@ -91,7 +93,7 @@ istek: 2520x1680 (en-boy 1,50)
   1920x1200 → piksel farkı %46
 ```
 
-Eşit uzaklıkta iki yenileme hızı varsa yüksek olan seçilir (60 FPS isteğinde 59,94 Hz yerine 60 Hz).
+Eşit uzaklıkta iki yenileme hızı varsa yüksek olan seçilir (60 FPS isteğinde 59 Hz ile 61 Hz arasından 61 Hz).
 
 ### S4. Hazırlık komutu önizlemesi
 
@@ -103,6 +105,8 @@ sh -c "xrandr --output HDMI-1 --mode ${SUNSHINE_CLIENT_WIDTH}x${SUNSHINE_CLIENT_
 ```
 
 `${AD}`, `$AD` (Linux/macOS kabukları) ve `%AD%` (Windows `cmd`) biçimleri desteklenir. Bilinmeyen bir değişken (ör. yazım hatalı `${SUNSHINE_CLIENT_WIDHT}`) olduğu gibi bırakılır, böylece hata önizlemede hemen görülür.
+
+Önizleme, Sunshine'ın uygulama listesini yüklerken yaptığı işlemi de uygular ([`parse_env_val`](https://github.com/SunshineStream/Sunshine/blob/3c65730a2bc9bd43eadefb50f72baff948c91644/src/process.cpp#L505)): `$$` tek `$` olur, `$(AD)` ise Sunshine'ın kendi ortamından doldurulur. Önizleme bunu yalnızca `$(SUNSHINE_...)` için gösterir: yayın değişkenleri o sırada henüz olmadığı için `$(SUNSHINE_CLIENT_WIDTH)` gibi bir yazım her zaman boş kalır ve arayüz ayrıca uyarı verir. `$(HOME)` gibi diğer değişkenler olduğu gibi gösterilir. Önizleme uygulama düzenleyicisindedir; ayarlar sayfasındaki genel hazırlık komutlarında (`global_prep_cmd`) yoktur.
 
 ### S5. Ayar yedeği
 
@@ -121,7 +125,7 @@ Ayarlar sayfasına "Dışa aktar" ve "İçe aktar" düğmeleri eklendi. Dışa a
 | Seçenek | Neden seçilmedi / seçildi |
 |---|---|
 | ❌ Hazır `xrandr` komutlarını belgelere eklemek | Kullanıcı yine elle yazar; geri alma, çökme ve desteklenmeyen mod çözülmez |
-| ❌ Doğrudan DRM/KMS ile mod değiştirmek | Masaüstü oturumu açıkken bileşik (compositor) ile çakışır ve root gerektirir |
+| ❌ Doğrudan DRM/KMS ile mod değiştirmek | Masaüstü oturumu açıkken kompozitörle (compositor) çakışır ve root gerektirir |
 | ✅ Masaüstünün kendi aracını libdisplaydevice arayüzü arkasında kullanmak | Mevcut geri alma, kalıcılık ve mod eşleme kodu **olduğu gibi** yeniden kullanılır; Windows/macOS kodu değişmez; araçlar sahte bir "komut çalıştırıcı" ile tamamen test edilebilir |
 
 Varsayılan davranış değişmez: `dd_configuration_option` varsayılanı `disabled` olduğu için özellik yalnızca kullanıcı açarsa çalışır. `getDisplayName` adı değiştirmediği için Linux'ta ekran yakalama seçimi (`output_name`) etkilenmez.
@@ -133,16 +137,17 @@ Varsayılan davranış değişmez: `dd_configuration_option` varsayılanı `disa
 | Kontrol | Sonuç |
 |---|---|
 | Yamanın upstream temel commit'ine `git am` ile uygulanması | ✅ 4/4 commit |
-| Web arayüzü testleri (Vitest, tüm takım) | ✅ **239/239** test, 16/16 dosya (20 yeni test) |
+| Web arayüzü testleri (Vitest, tüm takım) | ✅ **243/243** test, 16/16 dosya (24 yeni test) |
 | Web arayüzü derlemesi (`vite build`) | ✅ |
 | Değişen C++ dosyalarında `clang-format` (proje biçimi) | ✅ |
 | Linux derlemesi (upstream'in `linux_build.sh` betiği, Ubuntu 22.04) | ✅ |
-| Yeni ve etkilenen C++ testleri (`LinuxDisplaySettings*`, yapılandırma, ekran ayarları), sanal X11 masaüstünde | ✅ **213/213** (35 yeni `LinuxDisplaySettings*` testi dahil) |
-| Tüm C++ test takımı (`test_sunshine`) | ✅ **1228** testin **1222**'si geçti, **0 başarısız**; 6'sı bu makinede olmayan donanım (CUDA, PipeWire, NVENC, VA-API) ya da yalnızca Windows'ta çalışan testler olduğu için atlandı |
+| Yeni ve etkilenen C++ testleri (`LinuxDisplaySettings*`, 41'i yeni; yapılandırma; ekran ayarları), sanal X11 masaüstünde | ✅ **218/219 geçti**; 1 atlandı: gerçek mod değiştirme testi, tek boyutlu sanal masaüstünde çalışamadığı için ayrı adımda çalışır |
+| **Gerçek X sunucusunda mod değiştirme** (Xvfb'ye iki mod eklenir; test 1920x1080 → 1280x720 geçip geri döndüğünü `xrandr` çıktısından kontrol eder) | ✅ 2/2 test, atlanan yok (CI adımı atlanan test olursa başarısız olur) |
+| Tüm C++ test takımı (`test_sunshine`) | ✅ 1234 testin 1227'si geçti, **0 başarısız**; 7'si atlandı: 6'sı bu makinede olmayan donanım (CUDA, PipeWire, NVENC, VA-API) ya da yalnızca Windows'ta çalışan testler, 1'i tek boyutlu sanal masaüstünde çalışamayan gerçek mod değiştirme testi |
 
-**Yeni C++ testleri (35 + 2):** üç aracın gerçekçi çıktılarının ayrıştırılması (renk kodlu `kscreen-doctor` çıktısı, `xrandr`'da araya boşluk girmiş `+` işareti, geçmeli modların atlanması, Windows satır sonları), mod seçimi, komut oluşturma, ekran adı güvenliği, gerçek `posix_spawnp` ile komut çalıştırma (`echo`, `false`, olmayan program), ortam değişkenleri, kalıcılık kaydının okunup yazılması ve bozuk kayıtların reddedilmesi, ekran seçimi (ad, sıra numarası, birincil), sahte bir X11 masaüstüyle **uçtan uca** değiştir → tekrar değiştir → geri al → yeniden başlat → geri al senaryoları, başka ekranın kaydı, zaman aşımı, dosya tanımlayıcısı sızıntısı ve CI'daki sanal masaüstünde **gerçek `xrandr`** çıktısının okunması (`ReadsTheRealXrandrOutput`; X sunucusu yoksa atlanır).
+**Yeni C++ testleri (41 + 2):** üç aracın gerçekçi çıktılarının ayrıştırılması (renk kodlu `kscreen-doctor` çıktısı, `xrandr`'da araya boşluk girmiş `+` işareti, geçmeli modların atlanması, Windows satır sonları), mod seçimi, komut oluşturma, ekran adı güvenliği, gerçek `posix_spawnp` ile komut çalıştırma, zaman aşımı (takılan, çıktısını kapatıp çalışmaya devam eden ve alt süreç başlatan komutlar; arka planda program bırakıp kendisi biten araç beklenmez), dosya tanımlayıcısı sızıntısı, ortam değişkenleri, kalıcılık kaydının okunup yazılması ve bozuk kayıtların reddedilmesi, ekran seçimi (ad, sıra numarası, birincil), sahte bir X11 masaüstüyle **uçtan uca** değiştir → tekrar değiştir → geri al → yeniden başlat → geri al senaryoları, başka ekranın kaydı, artık geri yüklenemeyen kayıtların silinmesi (listede olmayan, bağlantısı çıkarılmış ya da başka araçla yapılmış) ve CI'da **gerçek bir X sunucusunda** `xrandr` çıktısının okunması ile modun değiştirilip geri alınması (X sunucusu yoksa bu iki test atlanır).
 
-**Kapsam:** Yeni modül yerelde `gcov` ile ölçüldü: **549/564 satır (%97,3)**. Bu yerel bir ölçümdür, CI çıktısı değildir. Kalan 15 satır `pipe2`, `poll`, `waitpid` gibi sistem çağrılarının hata dalları ve bilinmeyen bir enum değeri gibi tetiklenemeyen savunma dallarıdır. Sunshine'ın `AGENTS.md` dosyası değişen kod için %100'ü hedefler; bu hedefe ulaşılmadı. `src/display_device.cpp` içindeki Linux dalı da birim testle değil, yalnızca derleme ve tam test takımıyla doğrulanır.
+**Kapsam:** Yeni modül yerelde `gcov` ile ölçüldü: **572/591 satır (%96,8)**. Bu yerel bir ölçümdür ve gerçek X sunucusu gerektiren iki test yerelde çalışmadığı için onların kapsadığı satırları içermez. Kalan satırlar çoğunlukla `pipe2`, `poll`, `waitpid` gibi sistem çağrılarının hata dalları ve bilinmeyen bir enum değeri gibi tetiklenemeyen savunma dallarıdır. Sunshine'ın `AGENTS.md` dosyası değişen kod için %100'ü hedefler; bu hedefe ulaşılmadı. `src/display_device.cpp` içindeki Linux dalı birim testle değil, derleme ve tam test takımıyla doğrulanır.
 
 <a id="s5"></a>
 
@@ -161,13 +166,15 @@ Her commit tek başına tutarlıdır (ör. yeni ayar, ilk commit'te kod, belge, 
 
 ## 6. ⚠️ Sınırlar ve şeffaflık
 
-- **Gerçek bir masaüstünde Moonlight akışıyla canlı deneme yapılmadı.** Araç çıktıları belgelerdeki ve issue'lardaki gerçek çıktı biçimleriyle, mod değiştirme ise sahte bir masaüstüyle test edildi. CI'daki sanal X11 masaüstünde yalnızca gerçek `xrandr` çıktısının okunması ve ekranların listelenmesi denenir (CI'da geçti: sanal ekran `screen` 1024x768 olarak okundu); sanal ekranda mod değiştirilmez.
-- **GNOME desteklenmez.** GNOME, mod değişikliği için komut satırı aracı sunmaz (Mutter D-Bus API'si gerekir); bu durumda Sunshine GNOME'a özel bir hata mesajı yazar.
+- **Gerçek bir bilgisayarda Moonlight ile canlı yayın denenmedi.** Mod değiştirme CI'da gerçek bir X sunucusunda (Xvfb) `xrandr` ile test edildi; Wayland araçları (`wlr-randr`, `kscreen-doctor`) yalnızca sahte bir masaüstüyle ve araçların çıktı biçimine göre yazılmış örnek çıktılarla test edildi.
+- **GNOME'un Wayland oturumu desteklenmez.** GNOME, mod değişikliği için yerleşik bir komut satırı aracı sunmaz (Mutter D-Bus API'si gerekir). Bu durumda Sunshine, üçüncü taraf `displayconfig-mutter` aracını ya da X11 oturumunu öneren bir hata mesajı yazar. GNOME'un X11 oturumu `xrandr` ile çalışır.
 - **Sayıyla ekran seçimi** (`output_name = 0`), aracın listesindeki bağlı ekranların sırasını kullanır. Bu sıra çok ekranlı sistemlerde yakalama kodunun sırasından farklı olabilir; ekranı adıyla (`DP-1`) seçmek önerilir.
 - **HDR, kapalı ekranı açma ve ekran topolojisi** (birincil yapma, diğer ekranları kapatma) Linux'ta uygulanmaz. Bu seçenekler Linux'ta arayüzde gösterilmez; ayar dosyasında yine de seçilirse uyarı yazılır ve yalnızca mod değiştirilir.
+- **Arayüzde algılanan ekranlar listelenmez:** ekran adı elle yazılır ya da boş bırakılarak birincil ekran seçilir; algılanan ekranlar Sunshine günlüğüne yazılır. Arayüz değişiklikleri için ekran görüntüsü eklenmedi; davranışları web testleriyle doğrulandı.
 - **S3 ayrı bir commit değildir:** S1 ile aynı modülün parçasıdır, ama ayrı bir algoritma ve ayrı testlerle (`FallsBackToTheClosestAspectRatioAndSize`) doğrulanır.
+- **Eski glibc ve musl:** açık dosyaları çocuk sürece aktarmama özelliği glibc 2.34 ve sonrasında vardır; daha eskilerinde yalnızca `O_CLOEXEC` ile açılan dosyalar korunur.
 - **Upstream'e PR açılmadı.** Değişiklikler fork'ta ve CI'da doğrulandı. PR açılırsa `AGENTS.md`'nin istediği yapay zekâ açıklaması PR metnine eklenmelidir.
-- **Bağımsız inceleme:** İlk sürüm ayrı bir yapay zekâ incelemesinden geçti (78/100). Bulunan üç hata (başka ekranın kaydı, zaman aşımı yokluğu, Linux'ta çalışmayan "kapalı ekranı aç" seçeneği) ve rapordaki yanlış ifadeler v2'de düzeltildi.
+- **Bağımsız incelemeler:** İlk sürüm ayrı bir yapay zekâ incelemesinden 78/100 aldı; üç hata (başka ekranın kaydı, zaman aşımı yokluğu, Linux'ta çalışmayan "kapalı ekranı aç" seçeneği) v2'de düzeltildi. v2, ikinci bir incelemeden 84/100 aldı; bulunanlar v3'te düzeltildi: zaman aşımının aracın çıkmasını beklerken işlememesi ve alt süreçleri durdurmaması, artık geri yüklenemeyen bir kaydın sonraki değişiklikleri engellemesi, önizlemede eksik değişken ve `$(...)`/`$$` yazımları, Linux'ta seçili Windows değerinin boş görünmesi, belgedeki algoritma tarifi ve gerçek bir mod değiştirme testinin olmaması.
 - Çalışma yapay zekâ desteğiyle (Claude) yapıldı; her commit'te belirtilmiştir.
 
 <a id="s7"></a>
@@ -177,10 +184,10 @@ Her commit tek başına tutarlıdır (ör. yeni ayar, ilk commit'te kod, belge, 
 ```bash
 git clone https://github.com/SunshineStream/Sunshine && cd Sunshine   # Upstream'i indir
 git checkout 3c65730a2bc9bd43eadefb50f72baff948c91644                # Temel commit'e geç
-curl -sL https://github.com/umutbudun94/Sunshine/compare/3c65730a2bc9bd43eadefb50f72baff948c91644...odev-yenilikler-v2.patch | git am   # Dört commit'i uygula
+curl -sL https://github.com/umutbudun94/Sunshine/compare/3c65730a2bc9bd43eadefb50f72baff948c91644...odev-yenilikler-v3.patch | git am   # Dört commit'i uygula
 npm ci --ignore-scripts && npm test                                    # Web testleri (Vitest)
 ./scripts/linux_build.sh --skip-cleanup --skip-package                 # Linux derlemesi
 cd build/tests && ./test_sunshine --gtest_filter='LinuxDisplaySettings*'   # Yeni C++ testleri
 ```
 
-Ya da doğrudan fork'taki dal: `git clone -b odev-yenilikler-v2 https://github.com/umutbudun94/Sunshine`.
+Ya da doğrudan fork'taki dal: `git clone -b odev-yenilikler-v3 https://github.com/umutbudun94/Sunshine`.
